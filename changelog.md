@@ -6,6 +6,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+------------------
+## [1.4.0] - 2026-11-30
 ### Added
 
 * Added support for custom sidebar boxes. Boxes are registered through the `boxes` key of the `sidebar` args and render as separate sidebar cards above the plugin resources, each with an `id`, `title` (plain string or locale array), `content` (string or callable) and optional `class`. A box whose rendering throws is skipped and the `krokedil_settings_page_render_error` action is fired, so a broken box cannot blank the settings page. See `docs/sidebar.md`.
@@ -21,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 * Fixed the sidebar leaving its wrapper `<div>` unclosed, which made the markup after the sidebar rely on browser error recovery for correct nesting.
+* Fixed the "Save changes" button container spanning the full width of the settings page.
 * Added the missing `sidebar` key to the `register_page()` default args, fixing an undefined array key warning when registering a page without a sidebar.
 
 ### Changed
@@ -28,7 +32,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 * On pages with `styled_output`, the sidebar resources box now looks like the sections of the settings: white, with the title and description in a header and the links without the » prefix.
 * Moved the sidebar card styling (background, border and padding) from the sidebar container to the sections inside it, so multiple sidebar cards can stack with a gap. A sidebar without custom boxes renders visually unchanged.
 
-------------------
 ## [1.3.8] - 2026-10-29
 ### Changed
 
