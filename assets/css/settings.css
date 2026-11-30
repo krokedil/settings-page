@@ -26,13 +26,20 @@
     box-sizing: border-box;
     text-align: left;
     font-family: Roboto, sans-serif;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    grid-row: 1;
+}
+
+.krokedil_settings__sidebar .krokedil_settings__sidebar_box {
+    width: 100%;
+    box-sizing: border-box;
     background-color: #f5f5f5;
     border-width: 1px;
     border-style: solid;
     border-color: #cccccc;
-    display: flex;
     padding: 20px 20px;
-    grid-row: 1;
 }
 
 @media only screen and (max-width: 840px) {
@@ -63,6 +70,12 @@
     display: flex;
     flex-direction: column;
     width: 100%;
+    box-sizing: border-box;
+    background-color: #f5f5f5;
+    border-width: 1px;
+    border-style: solid;
+    border-color: #cccccc;
+    padding: 20px 20px;
 }
 
 .krokedil_settings__sidebar h1.krokedil_settings__sidebar_title {
@@ -248,6 +261,7 @@ div.krokedil_settings__spacer {
     .krokedil_settings_page.styled p.submit {
         position: sticky;
         bottom: 1.5em;
+        display: inline-block;
     }
 }
 
@@ -338,6 +352,81 @@ div.krokedil_settings__spacer {
   pointer-events: none;
 }
 
+/* Content titles and boxes, used by the support sections. */
+.krokedil_settings__content h4.krokedil_settings__content_title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1d2327;
+    margin: 1.5em 0 0.5em;
+}
+
+.krokedil_settings__content h4.krokedil_settings__content_title:first-child {
+    margin-top: 0.5em;
+}
+
+.krokedil_settings__content .krokedil_settings__content_box {
+    background: #f6f7f7;
+    border: 1px solid #dcdcde;
+    padding: 6px 18px;
+    margin: 1em 0;
+}
+
+.krokedil_settings__content .krokedil_settings__content_box p.krokedil_settings__content_box_title {
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.krokedil_settings__content .krokedil_settings__content_box ul.krokedil_settings__list li {
+    margin-left: 18px;
+    margin-bottom: 1em;
+}
+
+/* Styled output: the sidebar resources box looks like the sections of the settings. */
+.krokedil_settings_page.styled .krokedil_settings__sidebar .krokedil_settings__sidebar_section {
+    background-color: white;
+    border-color: #e5e5e5;
+    padding: 0;
+    font-family: inherit;
+}
+
+.krokedil_settings_page.styled .krokedil_settings__sidebar .krokedil_settings__sidebar_header {
+    padding: 10px 20px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.krokedil_settings_page.styled .krokedil_settings__sidebar h3.krokedil_settings__sidebar_title {
+    margin-bottom: 0;
+}
+
+.krokedil_settings_page.styled .krokedil_settings__sidebar p.krokedil_settings__sidebar_description {
+    margin-top: 7px;
+    opacity: 0.8;
+}
+
+.krokedil_settings_page.styled .krokedil_settings__sidebar .krokedil_settings__sidebar_content {
+    padding: 10px 20px;
+}
+
+.krokedil_settings_page.styled .krokedil_settings__sidebar .krokedil_settings__sidebar_content p {
+    margin: 0.5em 0;
+}
+
+.krokedil_settings_page.styled .krokedil_settings__sidebar .krokedil_settings__sidebar_footer_krokedil,
+.krokedil_settings_page.styled .krokedil_settings__sidebar .krokedil_settings__sidebar_footer {
+    margin: 0;
+    padding: 10px 20px 20px;
+}
+
+.krokedil_settings_page.styled .krokedil_settings__sidebar .krokedil_settings__sidebar_box {
+    background-color: white;
+    border-color: #e5e5e5;
+}
+
+/* The empty form table before the first section, plus the flex gap after it, would push the sections below the top of the sidebar. */
+.krokedil_settings_page.styled .krokedil_settings__content > table.form-table:not(:has(*)) {
+    display: none;
+}
+
 body.woocommerce_page_wc-settings .nav-tab-wrapper.krokedil_nav_tabs {
     border-bottom: 1px solid #c3c4c7;
     margin: 0;
@@ -396,4 +485,82 @@ body.woocommerce_page_wc-settings .nav-tab-wrapper.krokedil_nav_tabs .nav-tab-ac
     body.woocommerce_page_wc-settings .nav-tab-wrapper.krokedil_nav_tabs {
         flex-wrap: wrap;
     }
+}
+
+/* Setup checks sidebar box */
+
+.krokedil_settings__setup_checks p.krokedil_settings__setup_checks_intro {
+    margin: 8px 0 12px 0;
+    color: #50575e;
+}
+
+.krokedil_settings__setup_checks p.krokedil_settings__setup_checks_banner {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 12px 0;
+    padding: 8px 10px;
+    border-left: 4px solid #00a32a;
+    background-color: #edfaef;
+    color: #1d2327;
+}
+
+.krokedil_settings__setup_checks_banner .dashicons {
+    flex-shrink: 0;
+    color: #00a32a;
+}
+
+.krokedil_settings__setup_checks p.krokedil_settings__setup_checks_banner--required {
+    border-left-color: #d63638;
+    background-color: #fcf0f1;
+}
+
+.krokedil_settings__setup_checks_banner--required .dashicons {
+    color: #d63638;
+}
+
+.krokedil_settings__setup_checks p.krokedil_settings__setup_checks_banner--recommended {
+    border-left-color: #dba617;
+    background-color: #fcf9e8;
+}
+
+.krokedil_settings__setup_checks_banner--recommended .dashicons {
+    color: #bd8600;
+}
+
+.krokedil_settings__setup_checks p.krokedil_settings__setup_checks_banner--error {
+    border-left-color: #787c82;
+    background-color: #f0f0f1;
+}
+
+.krokedil_settings__setup_checks_banner--error .dashicons {
+    color: #787c82;
+}
+
+ul.krokedil_settings__setup_checks_list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.krokedil_settings__setup_check {
+    margin: 0 0 12px 0;
+}
+
+.krokedil_settings__setup_check_label {
+    font-weight: 600;
+}
+
+.krokedil_settings__setup_check .woocommerce-help-tip {
+    font-size: 1.1em;
+    vertical-align: text-bottom;
+}
+
+.krokedil_settings__setup_check p.krokedil_settings__setup_check_message,
+.krokedil_settings__setup_check a.krokedil_settings__setup_check_fix {
+    margin: 2px 0 0 14px;
+}
+
+.krokedil_settings__setup_check a.krokedil_settings__setup_check_fix {
+    display: inline-block;
 }
